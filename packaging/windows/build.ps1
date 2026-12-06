@@ -44,6 +44,7 @@ try {
     if ($LASTEXITCODE) { throw 'Could not locate the Python license.' }
     Copy-Item -LiteralPath $pythonLicense -Destination (Join-Path $bundle 'Python-LICENSE.txt')
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Third-party-notices.txt') -Destination $bundle
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'Third-party-licenses') -Destination $bundle -Recurse -Force
     $uninstallManifest = Join-Path $work 'uninstall-manifest.nsh'
     & (Join-Path $PSScriptRoot 'New-UninstallManifest.ps1') -AppDirectory $bundle -OutputPath $uninstallManifest
     New-Item -ItemType Directory -Force -Path $release | Out-Null

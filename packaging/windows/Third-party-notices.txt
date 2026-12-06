@@ -2,27 +2,43 @@ PDF - Epub Windows distribution
 
 See LICENSE for the app's license. The following components are distributed
 alongside the app and retain their own licenses.
+Release source and build instructions:
+https://github.com/abi147-code/pdf-to-epub/releases
 
-Python
-https://www.python.org/downloads/source/
+Python 3.11.9
+https://www.python.org/downloads/release/python-3119/
 See Python-LICENSE.txt.
 
-PyMuPDF and MuPDF
-https://github.com/pymupdf/PyMuPDF
-https://mupdf.com/
+PyMuPDF and MuPDF 1.28.2
+https://pypi.org/project/PyMuPDF/1.28.2/#files
+https://github.com/pymupdf/PyMuPDF/tree/1.28.2
+https://github.com/ArtifexSoftware/mupdf/tree/1.28.2
 See the PyMuPDF metadata and license in _internal.
 
-Qt for Python, Qt, and Qt WebEngine
-https://code.qt.io/cgit/pyside/pyside-setup.git/
-https://download.qt.io/official_releases/qt/
+Qt for Python 6.12.1, Qt 6.12.1, and Qt WebEngine 6.140.0
+https://download.qt.io/official_releases/QtForPython/pyside6/PySide6-6.12.1-src/
+https://download.qt.io/official_releases/qt/6.12/6.12.1/
+https://download.qt.io/official_releases/qtwebengine/6.140/6.140.0/
 https://doc.qt.io/qt-6/qtwebengine-licensing.html
-See the PySide6 metadata and licenses in _internal.
+See Third-party-licenses for the GNU license texts and the PySide6 metadata
+in _internal. The Qt libraries are installed as separate files so they can be
+replaced with compatible builds. The Qt WebEngine source contains Chromium
+and its third-party notices.
 
-Tesseract and language data
-https://github.com/tesseract-ocr/tesseract
+Tesseract 5.5.3 (UB Mannheim Windows build 20260724) and tessdata_fast 4.1.0
+https://github.com/tesseract-ocr/tesseract/releases/tag/5.5.3
 https://github.com/UB-Mannheim/tesseract/wiki
 https://github.com/tesseract-ocr/tessdata_fast/tree/4.1.0
+https://packages.msys2.org/packages/
+https://github.com/msys2/MINGW-packages
+https://repo.msys2.org/mingw/sources/
 See the engine and model licenses in _internal/tesseract.
+The OCR DLLs come from the upstream Windows build. The MSYS2 package index
+and source repository provide the supporting library recipes and sources.
+
+PyInstaller bootloader 6.22.3
+https://github.com/pyinstaller/pyinstaller/tree/v6.22.3
+See Third-party-licenses for the PyInstaller license and bootloader exception.
 
 Bundled fonts and photograph
 See README.md and the font licenses in _internal/pdf_epub_gui/web/fonts.
