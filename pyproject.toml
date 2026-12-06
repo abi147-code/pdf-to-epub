@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-to-epub"
+version = "0.4.1"
+description = "Convert PDFs to reflowable EPUBs locally, with optional OCR."
+authors = [{ name = "Abishek Elangeswaran" }]
+readme = "README.md"
+requires-python = ">=3.10"
+license = "AGPL-3.0-only"
+license-files = ["LICENSE"]
+dependencies = ["PyMuPDF>=1.26,<2"]
+
+[project.urls]
+Repository = "https://github.com/abi147-code/pdf-to-epub"
+Issues = "https://github.com/abi147-code/pdf-to-epub/issues"
+
+[project.optional-dependencies]
+desktop = ["PySide6>=6.12,<6.13"]
+
+[project.scripts]
+pdf-epub = "pdf_epub_gui:main"
+pdf-to-epub = "pdf_to_epub:main"
+
+[project.gui-scripts]
+pdf-epub-desktop = "pdf_epub_gui.desktop:main"
+
+[tool.setuptools]
+py-modules = ["pdf_to_epub"]
+packages = ["pdf_epub_gui"]
+
+[tool.setuptools.package-data]
+pdf_epub_gui = ["web/*", "web/fonts/*"]

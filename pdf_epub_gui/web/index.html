@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-key="{{key}}" data-max-upload-mb="{{max_upload_mb}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1e7">
+  <title>PDF - Epub · The Mossy Roots</title>
+  <link rel="icon" type="image/svg+xml" href="/mossy-roots.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand">
+        <img src="/mossy-roots.svg" alt="" width="31" height="32">
+        <span>The Mossy Roots</span>
+      </div>
+      <button class="help-button" id="open-guide" type="button"><span class="help-icon" aria-hidden="true">?</span> Help</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">PDF - <em>Epub</em></h1>
+      <p>Turn a PDF into an ebook with text that fits your screen.</p>
+    </section>
+
+    <div class="workspace">
+      <form class="converter" id="conversion-form" aria-label="PDF conversion">
+        <fieldset class="main-fields" id="main-fields">
+          <legend class="sr-only">Source file</legend>
+          <div class="source-heading">
+            <h2>Source PDF</h2>
+            <span>Up to {{max_upload_mb}} MB</span>
+          </div>
+          <div class="drop-area" id="drop-area">
+            <div class="upload-prompt" id="upload-prompt">
+              <span class="upload-icon" aria-hidden="true"><i></i></span>
+              <p>Drop a PDF here</p>
+              <button class="button button-outline" id="choose-file" type="button">Choose PDF</button>
+            </div>
+            <div class="file-preview" id="file-preview" hidden>
+              <span class="file-icon" aria-hidden="true">PDF</span>
+              <div class="file-details">
+                <strong id="file-name"></strong>
+                <span id="file-size"></span>
+              </div>
+              <button class="button button-outline" id="change-file" type="button">Change</button>
+            </div>
+            <input id="file-input" type="file" accept=".pdf,application/pdf" aria-label="Choose a PDF" hidden>
+          </div>
+
+          <details class="settings">
+            <summary><span class="settings-icon" aria-hidden="true"></span><span>Book settings</span><span class="chevron" aria-hidden="true"></span></summary>
+            <div class="settings-content">
+              <div class="settings-grid">
+                <label>Title <input id="title" type="text" maxlength="250" placeholder="Use PDF title"></label>
+                <label>Author <input id="author" type="text" maxlength="250" placeholder="Use PDF author"></label>
+                <label>Text recognition <select id="ocr">
+                  <option value="auto">Automatic</option>
+                  <option value="always">Scan every page</option>
+                  <option value="never">Use embedded text</option>
+                </select></label>
+                <div>
+                  <label>PDF language <select id="language" aria-describedby="pdf-language-hint">
+                    <option value="en" data-ocr="eng">English</option>
+                    <option value="de" data-ocr="deu">German</option>
+                    <option value="es" data-ocr="spa">Spanish</option>
+                    <option value="fr" data-ocr="fra">French</option>
+                    <option value="it" data-ocr="ita">Italian</option>
+                    <option value="pt" data-ocr="por">Portuguese</option>
+                    <option value="other">Other language…</option>
+                  </select></label>
+                  <p class="settings-hint" id="pdf-language-hint">Choose the language already used in your PDF.</p>
+                </div>
+              </div>
+              <div class="settings-grid custom-language" id="custom-language" hidden>
+                <label>PDF language tag <input id="language-tag" type="text" placeholder="pt-BR" maxlength="36"></label>
+                <label>OCR language code <input id="ocr-language" type="text" placeholder="por" maxlength="60"></label>
+              </div>
+              <label class="check-option"><input id="cover" type="checkbox"> Use the first page as the cover</label>
+              <label class="check-option"><input id="preserve-layout" type="checkbox"> Keep the original layout of every page</label>
+              <label class="check-option"><input id="proof" type="checkbox"> Include an OCR proofreading report</label>
+            </div>
+          </details>
+        </fieldset>
+
+        <div class="status-region">
+          <p class="error" id="error" role="alert" hidden></p>
+          <div class="progress-panel" id="progress-panel" hidden>
+            <div class="progress-label"><span id="progress-label">Preparing PDF…</span><span id="progress-count"></span></div>
+            <progress id="progress" aria-label="Conversion progress"></progress>
+          </div>
+          <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="form-actions" id="convert-actions">
+          <button class="button button-primary" id="convert" type="submit" disabled>Convert to EPUB <span class="arrow-right" aria-hidden="true">→</span></button>
+        </div>
+        <div class="form-actions result-actions" id="result" hidden>
+          <p class="ready-label"><span aria-hidden="true">✓</span> Your EPUB is ready</p>
+          <a class="button button-primary" id="save-book">Save EPUB <span class="arrow-right" aria-hidden="true">↓</span></a>
+          <p class="report-count" id="preserved-count" hidden></p>
+          <a class="report-link" id="save-report" hidden>Download proofreading report</a>
+          <p class="report-count" id="report-count" hidden></p>
+          <button class="text-button" id="convert-another" type="button">Convert another PDF</button>
+        </div>
+      </form>
+
+      <aside class="reading-card" aria-label="About EPUB">
+        <img class="reading-photo" src="/reading-book.webp" width="960" height="596" alt="">
+        <div class="reading-copy">
+          <h2>Read it your way.</h2>
+          <p>Change the text size and read in your favorite EPUB app, from Apple Books to Kobo.</p>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="footer">
+      <p><span class="lock-icon" aria-hidden="true"></span> Files are processed {{location}}.</p>
+      <button class="text-button terminal-button" id="open-terminal" type="button"{{hide_terminal}}><span aria-hidden="true">›_</span> Command line</button>
+    </footer>
+  </main>
+
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog" class="dialog-close"><button type="submit" aria-label="Close dialog">×</button></form>
+    <div id="guide-content">
+      <h2 id="guide-title">Using PDF - Epub</h2>
+      <p>Choose a PDF, then select <strong>Convert to EPUB</strong>. Save the ebook when it’s ready.</p>
+      <dl>
+        <dt>Scanned books</dt>
+        <dd>Automatic mode reads scanned pages. {{ocr_help}}</dd>
+        <dt>Book layout</dt>
+        <dd>Text pages can resize in the reader. Complex pages keep their original appearance, with extracted text available where possible.</dd>
+        <dt>Proofreading report</dt>
+        <dd>The report lists disagreements between embedded text and a fresh OCR pass for you to review.</dd>
+      </dl>
+    </div>
+    <div id="terminal-content" hidden>
+      <h2 id="terminal-title">Use the command line</h2>
+      <p>The app includes a terminal command that uses the same converter.</p>
+      <pre><code>pdf-to-epub book.pdf -o book.epub</code></pre>
+      <p>Run <code>pdf-to-epub --help</code> for options.</p>
+    </div>
+  </dialog>
+</body>
+</html>
